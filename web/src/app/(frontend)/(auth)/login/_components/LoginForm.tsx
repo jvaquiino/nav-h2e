@@ -1,6 +1,6 @@
 'use client'
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import LoginOptionals from "@/components/auth/LoginOptionals";
 
@@ -15,13 +15,9 @@ const CredentialsButton = dynamic(() => import('@/components/auth/CredentialsBut
 const ValidatedInput = dynamic(() => import('@/components/base/input/ValidatedInput'));
 
 function LoginForm() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
-  useEffect(() => {
-    setLoading(false);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

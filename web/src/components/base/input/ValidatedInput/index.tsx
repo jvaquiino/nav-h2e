@@ -1,6 +1,6 @@
  
 'use client';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Check, Eye, EyeOff, X } from 'lucide-react';
 import styles from './input.module.css';
 import { cn } from '@/lib/utils';
@@ -40,13 +40,10 @@ function ValidatedInput({
   ...rest
 }: ValidatedInputProps) {
   const [inputValue, setInputValue] = useState<string | number | readonly string[]>(value || '');
-  const [internalValid, setInternalValid] = useState<boolean | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
   const isControlled = value !== undefined && setValue !== undefined;
 
-  // Só mostra o ícone de validação depois que o usuário digitou algo.
-  const showValid = String(isControlled ? value : inputValue) === '' ? null : externallyControlledValid ?? internalValid;
   const inputCurrentValue = isControlled ? value : inputValue;
 
   const validate = useMemo(() => overrideValidate ?? ((val: string) => {
@@ -57,9 +54,9 @@ function ValidatedInput({
     return true;
   }), [overrideValidate, type]);
 
-  useEffect(() => {
-    setInternalValid(validate(String(inputCurrentValue)));
-  }, [inputCurrentValue, validate]);
+  const internalValid = validate(String(inputCurrentValue));
+  // Só mostra o ícone de validação depois que o usuário digitou algo.
+  const showValid = String(isControlled ? value : inputValue) === '' ? null : externallyControlledValid ?? internalValid;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newVal = e.target.value;
@@ -69,7 +66,6 @@ function ValidatedInput({
       setInputValue(newVal);
     }
     const valid = validate(newVal);
-    setInternalValid(valid);
     onValidChange?.(valid);
   };
   
