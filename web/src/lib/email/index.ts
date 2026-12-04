@@ -1,4 +1,4 @@
-import { resend } from "./resend";
+import { getResend } from "./resend";
 
 type SendArgs =
   | { to: string; subject: string; html: string; text?: string }
@@ -6,7 +6,7 @@ type SendArgs =
 
 export async function sendEmail(args: SendArgs) {
   const { to, subject, ...content } = args;
-  const { data, error } = await resend.emails.send({
+  const { data, error } = await getResend().emails.send({
     from: process.env.EMAIL_FROM!,
     to,
     subject,
