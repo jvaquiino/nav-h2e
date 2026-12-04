@@ -9,6 +9,8 @@ import { authClient } from '@/lib/auth-client';
 import { streamChatResponse, type ChatMessage } from '@/actions/chat';
 import { getErrorMessage } from '@/utils/api-error';
 import { cn } from '@/lib/utils';
+import { useFeatures } from '@/components/common/FeaturesProvider';
+import { Badge } from '@/components/ui/badge';
 
 const OPEN_CHAT_EVENT = 'chat:open';
 
@@ -27,6 +29,7 @@ export function OpenChatButton({ question, className, children }: { question?: s
 
 export function ChatWidget() {
   const router = useRouter();
+  const { assistant: available } = useFeatures();
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const [teaserDismissed, setTeaserDismissed] = useState(false);
@@ -41,7 +44,8 @@ export function ChatWidget() {
   };
 
   const requireLogin = () => {
-    if (!session && !isPending) {
+    // enquanto o assistente não está disponível, o painel só mostra o aviso "em breve"
+    if (available && !session && !isPending) {
       router.push('/login');
       return true;
     }
@@ -111,7 +115,10 @@ export function ChatWidget() {
         >
           <div className="flex items-center justify-between bg-sea px-4 py-3 text-sea-foreground">
             <div>
-              <p className="text-sm font-semibold">Assistente Hidrogênio Naval</p>
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                Assistente Hidrogênio Naval
+                {!available && <Badge variant="secondary">Em breve</Badge>}
+              </p>
               <p className="text-xs text-sea-foreground/70">Responde com base nas pesquisas do projeto</p>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Fechar chat" className="rounded-sm p-1 hover:bg-white/10">
@@ -119,6 +126,16 @@ export function ChatWidget() {
             </button>
           </div>
 
+          {!available ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
+              <MessageCircle className="size-8 text-muted-foreground" aria-hidden />
+              <p className="text-sm font-medium">O assistente está em desenvolvimento.</p>
+              <p className="text-sm text-muted-foreground">
+                Em breve você poderá tirar dúvidas sobre hidrogênio e as pesquisas do projeto por aqui.
+              </p>
+            </div>
+          ) : (
+          <>
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
             {messages.length === 0 && (
               <p className="text-sm text-muted-foreground">
@@ -163,12 +180,14 @@ export function ChatWidget() {
               {loading ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
             </Button>
           </form>
+          </>
+          )}
         </div>
       )}
 
       {!open && !teaserDismissed && (
         <div className="hidden animate-fade-up items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm shadow-sm sm:flex">
-          Tire suas dúvidas sobre hidrogênio
+          {available ? 'Tire suas dúvidas sobre hidrogênio' : 'Assistente em breve'}
           <button
             onClick={() => setTeaserDismissed(true)}
             aria-label="Fechar aviso"

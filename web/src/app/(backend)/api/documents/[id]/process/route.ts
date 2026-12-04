@@ -3,6 +3,7 @@ import { processDocument } from "@/backend/services/documents";
 import { blockForbiddenRequests, zodErrorHandler } from "@/utils";
 import { toErrorMessage } from "@/utils/api/toErrorMessage";
 import type { AllowedRoutes } from "@/types";
+import { features, featureUnavailable } from "@/lib/features";
 
 const allowedRoles: AllowedRoutes = {
   POST: ["SUPER_ADMIN", "ADMIN"],
@@ -12,6 +13,8 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!features.documents) return featureUnavailable("A base de documentos");
+
   try {
     const forbidden = await blockForbiddenRequests(request, allowedRoles.POST);
     if (forbidden) {

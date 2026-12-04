@@ -8,6 +8,7 @@ import {
   zodErrorHandler,
 } from "@/utils";
 import type { AllowedRoutes } from "@/types";
+import { features, featureUnavailable } from "@/lib/features";
 
 const allowedRoles: AllowedRoutes = {
   GET: ["SUPER_ADMIN", "ADMIN"],
@@ -33,6 +34,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!features.documents) return featureUnavailable("A base de documentos");
+
   try {
     const forbidden = await blockForbiddenRequests(request, allowedRoles.POST);
     if (forbidden) {

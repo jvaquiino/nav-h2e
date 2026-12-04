@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Archivo, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/common/ToastProvider";
+import { FeaturesProvider } from "@/components/common/FeaturesProvider";
+import { features } from "@/lib/features";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -32,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${sourceSerif.variable}`}>
       <body className="antialiased">
-        {children}
+        <FeaturesProvider value={features}>{children}</FeaturesProvider>
 
         <ToastProvider />
       </body>

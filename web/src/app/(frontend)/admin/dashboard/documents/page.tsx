@@ -28,6 +28,7 @@ import {
 import { getDocuments, deleteDocument, reprocessDocument } from '@/actions/documents';
 import { getErrorMessage } from '@/utils/api-error';
 import { UploadDocumentDialog } from './_components/UploadDocumentDialog';
+import { useFeatures } from '@/components/common/FeaturesProvider';
 import type { Document, DocumentStatus } from '@/generated/prisma';
 
 const STATUS_LABEL: Record<DocumentStatus, string> = {
@@ -45,6 +46,7 @@ const STATUS_VARIANT: Record<DocumentStatus, 'default' | 'secondary' | 'destruct
 };
 
 export default function DocumentsPage() {
+  const { documents: available } = useFeatures();
   const { data: documents, isLoading, mutate } = useSWR<Document[]>('/api/documents', getDocuments);
 
   const Paragraph = () => (
@@ -77,10 +79,20 @@ export default function DocumentsPage() {
   return (
     <>
       <AdminHeader Icon={FileText} Paragraph={Paragraph} title="Documentos">
-        <UploadDocumentDialog onUploaded={() => mutate()} />
+        {available ? (
+          <UploadDocumentDialog onUploaded={() => mutate()} />
+        ) : (
+          <Badge variant="secondary">Em breve</Badge>
+        )}
       </AdminHeader>
 
       <div className="w-full mx-2 mt-8">
+        {!available && (
+          <p className="mb-6 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+            A base de documentos do assistente ainda está em desenvolvimento. O envio e o
+            processamento de arquivos serão liberados em breve.
+          </p>
+        )}
         {isLoading ? (
           <div className="text-center py-8">
             <div className="loading-spin"></div>

@@ -23,6 +23,7 @@ export const items = [
     title: "Documentos",
     url: `${baseUrl}/documents`,
     icon: FileText,
+    feature: "documents",
   },
   {
     title: "Admins",

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { anthropic, CHAT_MODEL } from "@/lib/anthropic";
+import { features, featureUnavailable } from "@/lib/features";
 import { retrieveRelevantChunks } from "@/backend/services/rag/retrieve";
 import { checkRateLimit } from "@/backend/services/rag/rateLimit";
 import { chatRequestSchema } from "@/backend/schemas";
@@ -17,6 +18,8 @@ Responda às perguntas do usuário usando o CONTEXTO fornecido em cada mensagem,
 - Não inclua tags internas ou de sistema (como <thinking>) na resposta.`;
 
 export async function POST(request: NextRequest) {
+  if (!features.assistant) return featureUnavailable("O assistente");
+
   const user = await getUserFromRequest(request);
   if (user instanceof NextResponse) return user;
 

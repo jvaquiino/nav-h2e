@@ -2,11 +2,14 @@
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { Badge } from "@/components/ui/badge";
+import { useFeatures } from "@/components/common/FeaturesProvider";
 
  
 function AdminLink({ item, pathname }: { item: any, pathname: string }) {
+  const features = useFeatures();
   const selected = pathname === item.url
+  const comingSoon = item.feature && !features[item.feature as keyof typeof features]
 
   return ( 
     <SidebarMenuItem className={cn("pr-7", item.marginTop && 'mt-2', selected && "hover:text-pink-50")}>
@@ -17,6 +20,7 @@ function AdminLink({ item, pathname }: { item: any, pathname: string }) {
         >
           <item.icon />
           <span>{item.title}</span>
+          {comingSoon && <Badge variant="secondary" className="ml-auto">Em breve</Badge>}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>

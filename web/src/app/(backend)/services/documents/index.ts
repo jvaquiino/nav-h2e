@@ -1,5 +1,5 @@
 import prisma from "../db";
-import { s3, S3_BUCKET } from "@/lib/s3";
+import { getS3, S3_BUCKET } from "@/lib/s3";
 import { GetObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { embedDocuments } from "@/lib/voyage";
 import { anthropic, CHAT_MODEL } from "@/lib/anthropic";
@@ -50,7 +50,7 @@ export async function deleteDocument(id: string) {
     throw new Error("Documento não encontrado");
   }
 
-  await s3.send(new DeleteObjectCommand({ Bucket: S3_BUCKET, Key: document.fileKey }));
+  await getS3().send(new DeleteObjectCommand({ Bucket: S3_BUCKET, Key: document.fileKey }));
 
   return prisma.document.delete({ where: { id } });
 }
@@ -84,7 +84,7 @@ async function extractTextViaClaudeVision(bytes: Uint8Array): Promise<string> {
 }
 
 async function extractDocumentText(fileKey: string, mimeType: string): Promise<string> {
-  const object = await s3.send(new GetObjectCommand({ Bucket: S3_BUCKET, Key: fileKey }));
+  const object = await getS3().send(new GetObjectCommand({ Bucket: S3_BUCKET, Key: fileKey }));
   const bytes = await object.Body!.transformToByteArray();
 
   if (mimeType === "application/pdf") {

@@ -8,6 +8,7 @@ import TagEditor from '@/components/common/TagEditor';
 import { uploadImage } from '@/actions/uploads';
 import { getErrorMessage } from '@/utils/api-error';
 import { Loader2, Upload } from 'lucide-react';
+import { useFeatures } from '@/components/common/FeaturesProvider';
 
 export type BlogFormData = Omit<Blog, 'id' | 'publishedAt' | 'updatedAt'>;
 
@@ -39,6 +40,7 @@ export function BlogForm({
     editingBlog ? { ...editingBlog } : { ...EMPTY_BLOG }
   );
   const [uploadingImage, setUploadingImage] = useState(false);
+  const { storage: uploadsAvailable } = useFeatures();
 
   // Handlers
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -137,6 +139,9 @@ export function BlogForm({
                   className="h-12 w-12 rounded object-cover border"
                 />
               )}
+              {!uploadsAvailable ? (
+                <span className="text-sm text-muted-foreground">Upload de imagens em breve</span>
+              ) : (
               <label className="flex items-center gap-2 text-sm border rounded-md px-3 py-2 cursor-pointer hover:bg-accent">
                 {uploadingImage ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -153,6 +158,7 @@ export function BlogForm({
                   disabled={uploadingImage}
                 />
               </label>
+              )}
             </div>
           </div>
         </>

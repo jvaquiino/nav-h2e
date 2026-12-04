@@ -2,7 +2,8 @@ import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { s3, S3_BUCKET, publicUrlForKey } from "@/lib/s3";
+import { getS3, S3_BUCKET, publicUrlForKey } from "@/lib/s3";
+import { features, featureUnavailable } from "@/lib/features";
 import { documentUploadRequestSchema } from "@/backend/schemas";
 import {
   blockForbiddenRequests,
@@ -24,6 +25,8 @@ function slugifyFilename(filename: string) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!features.documents) return featureUnavailable("A base de documentos");
+
   try {
     const forbidden = await blockForbiddenRequests(request, allowedRoles.POST);
     if (forbidden) {
@@ -41,7 +44,7 @@ export async function POST(request: NextRequest) {
     const key = `documents/${randomUUID()}-${slugifyFilename(filename)}`;
 
     const uploadUrl = await getSignedUrl(
-      s3,
+      getS3(),
       new PutObjectCommand({
         Bucket: S3_BUCKET,
         Key: key,
