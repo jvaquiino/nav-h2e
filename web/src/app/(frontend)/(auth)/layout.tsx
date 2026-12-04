@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex flex-col px-5 py-6 md:px-12 md:py-8">
         <Link href="/" className="flex w-fit items-center gap-2 font-bold tracking-tight">
           <BrandMark className="text-primary" />
-          Hidrogênio Naval
+          Nav H2E
         </Link>
         <div className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-sm">{children}</div>

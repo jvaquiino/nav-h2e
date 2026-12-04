@@ -8,7 +8,7 @@ import { returnInvalidDataErrors, validBody } from "@/utils";
 import { toErrorMessage } from "@/utils/api/toErrorMessage";
 import { getUserFromRequest } from "@/utils/api/getUserFromRequest";
 
-const SYSTEM_PROMPT = `Você é o assistente de pesquisa do projeto de Hidrogênio Naval da Escola Politécnica da USP (Poli USP), especializado em hidrogênio como combustível e em engenharia naval.
+const SYSTEM_PROMPT = `Você é o assistente de pesquisa do projeto Nav H2E da Escola Politécnica da USP (Poli USP), especializado em hidrogênio como combustível e em engenharia naval.
 
 Responda às perguntas do usuário usando o CONTEXTO fornecido em cada mensagem, extraído da base de documentos de pesquisa do projeto. Regras:
 - Se o contexto não cobrir a pergunta, diga isso claramente em vez de inventar informações.

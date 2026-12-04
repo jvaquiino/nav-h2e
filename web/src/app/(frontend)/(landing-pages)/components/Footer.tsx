@@ -16,7 +16,7 @@ const Footer = () => {
           <div>
             <Link href="/" className="flex items-center gap-3 text-3xl font-extrabold tracking-tight [font-stretch:125%] md:text-4xl">
               <BrandMark className="size-8" />
-              Hidrogênio Naval
+              Nav H2E
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-sea-foreground/70">
               Um projeto de alunos de Engenharia Naval e Oceânica da Escola Politécnica da Universidade de São Paulo.
@@ -55,7 +55,7 @@ const Footer = () => {
         </div>
 
         <p className="mt-14 border-t border-sea-foreground/10 pt-6 text-xs text-sea-foreground/60">
-          © {new Date().getFullYear()} Hidrogênio Naval, Poli-USP.
+          © {new Date().getFullYear()} Nav H2E, Poli-USP.
         </p>
       </div>
     </footer>

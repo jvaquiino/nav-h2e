@@ -35,7 +35,7 @@ const Navbar = () => {
       <nav className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
           <BrandMark className="text-primary" />
-          Hidrogênio Naval
+          Nav H2E
         </Link>
 
         <div className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
@@ -54,7 +54,7 @@ const Navbar = () => {
           <SheetContent side="right" className="gap-0 p-6">
             <SheetTitle className="mb-6 flex items-center gap-2">
               <BrandMark className="text-primary" />
-              Hidrogênio Naval
+              Nav H2E
             </SheetTitle>
             <div className="flex flex-col gap-4 text-lg font-medium text-muted-foreground">
               {links.map((link) => <SheetClose asChild key={link.key}>{link}</SheetClose>)}

@@ -110,13 +110,13 @@ export function ChatWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="Assistente Hidrogênio Naval"
+          aria-label="Assistente Nav H2E"
           className="flex h-[min(70vh,560px)] w-[calc(100vw-2rem)] max-w-sm origin-bottom-right animate-in fade-in zoom-in-95 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-glow duration-200"
         >
           <div className="flex items-center justify-between bg-sea px-4 py-3 text-sea-foreground">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold">
-                Assistente Hidrogênio Naval
+                Assistente Nav H2E
                 {!available && <Badge variant="secondary">Em breve</Badge>}
               </p>
               <p className="text-xs text-sea-foreground/70">Responde com base nas pesquisas do projeto</p>

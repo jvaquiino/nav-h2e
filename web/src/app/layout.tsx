@@ -19,8 +19,8 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nav H2E | Hidrogênio Naval",
-    template: "%s | Hidrogênio Naval",
+    default: "Nav H2E",
+    template: "%s | Nav H2E",
   },
   description:
     "Blog dos alunos de Engenharia Naval da Poli-USP sobre o hidrogênio como combustível para a navegação.",
